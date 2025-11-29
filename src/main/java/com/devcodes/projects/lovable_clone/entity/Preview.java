@@ -1,0 +1,29 @@
+package com.devcodes.projects.lovable_clone.entity;
+
+import com.devcodes.projects.lovable_clone.enums.PreviewStatus;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.FieldDefaults;
+
+import java.time.Instant;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@Getter
+@Setter
+public class Preview {
+    Long id;
+
+    Project project;
+
+    String namespace;
+    String podName; //Pods are the smallest unit we can control in kubernetes
+    String previewUrl;
+
+    PreviewStatus status;
+
+    Instant startedAt;
+    Instant terminatedAt;
+
+    Instant createdAt;
+}
